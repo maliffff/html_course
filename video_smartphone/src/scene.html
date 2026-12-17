@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fredoka;src:url(fonts/Fredoka.ttf);font-weight:300 700}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Fredoka,'Noto Color Emoji',sans-serif;color:#fff}
+#root{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.stroke{paint-order:stroke fill;-webkit-text-stroke:14px #1a1033}
+.emo{font-family:'Noto Color Emoji';line-height:1}
+.card{background:rgba(255,255,255,.96);color:#1a1033;border-radius:44px;box-shadow:0 18px 0 rgba(0,0,0,.25)}
+</style></head><body><div id="root"></div><script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const elastic=x=>{x=clamp(x);if(x===0||x===1)return x;return Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1};
+const rnd=s=>{let x=Math.sin(s*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const pop=(lt,d=0,sp=2.6)=>back((lt-d)*sp);
+const tf=(s,extra='')=>`transform:scale(${Math.max(0,s)}) ${extra};`;
+
+/* ---------------- VIDEO DATA ---------------- */
+const VIDEOS={
+v1:{n:1,theme:{a:'#2B1166',b:'#7A2CBF',c:'#FFC83D',glow:'#FFD966'},
+ title:[['PHONE = '],['LOMBONG EMAS','#FFD23F'],['?!']],
+ src:'Sumber: University of Plymouth (2019) · WEF & UN E-waste Coalition (2019)',
+ scenes:[
+  {cap:'Hai, aku PonPon! Tahu tak, phone dalam tangan korang ni... ada emas betul tau!',hi:['PonPon!','emas'],expr:'happy',glasses:'intro',arm:'wave',prop:'v1s1'},
+  {cap:'Saintis Universiti Plymouth kisar satu phone dalam blender. Hasilnya? 36 mg emas, dan 90 mg perak!',hi:['blender.','36','emas,','90','perak!'],expr:'shock',arm:'point',prop:'v1s2'},
+  {cap:'Lagi gila, satu tan phone lama ada sampai 100 kali ganda lebih emas berbanding satu tan batu lombong emas!',hi:['100','kali','ganda'],expr:'shock',arm:'up',prop:'v1s3'},
+  {cap:'Sebab tu pakar panggil timbunan phone lama ni... lombong bandar!',hi:['lombong','bandar!'],expr:'cool',glasses:'on',arm:'point',prop:'v1s4'},
+  {cap:'Jadi, jangan buang phone lama dalam tong sampah. Hantar kitar semula! Follow PonPon untuk fakta gila lagi!',hi:['jangan','kitar','semula!','Follow'],expr:'cool',glasses:'on',arm:'wave',prop:'v1s5'}]},
+v2:{n:2,theme:{a:'#062A66',b:'#0C7BD6',c:'#7FE7FF',glow:'#9BE8FF'},
+ title:[['PHONE BASAH? '],['JANGAN BERAS!','#FF5A5F']],
+ src:'Sumber: Apple Support (2024) · ujian TekDry (2014)',
+ scenes:[
+  {cap:'Phone jatuh dalam air, terus sumbat dalam beras? Stop! Itu mitos!',hi:['beras?','Stop!','mitos!'],expr:'shock',wet:true,arm:'stop',prop:'v2s1'},
+  {cap:'Apple sendiri pesan, jangan letak dalam beras. Habuk beras boleh masuk, dan rosakkan phone!',hi:['Apple','jangan','Habuk','rosakkan'],expr:'worried',wet:true,arm:'point',prop:'v2s2'},
+  {cap:'Satu ujian dapati, lepas 48 jam dalam beras, cuma 13% air je yang kering!',hi:['48','jam','13%'],expr:'shock',wet:true,arm:'up',prop:'v2s3'},
+  {cap:'Cara betul: ketuk perlahan, port menghala ke bawah. Biar kering kat tempat berangin. Jangan cas, jangan guna hair dryer!',hi:['ketuk','bawah.','berangin.','Jangan','cas,','hair','dryer!'],expr:'happy',arm:'point',prop:'v2s4'},
+  {cap:'Masih rosak? Terus jumpa kedai repair. Share dengan kawan yang suka rendam phone dalam beras!',hi:['kedai','repair.','Share'],expr:'cool',glasses:'on',arm:'wave',prop:'v2s5'}]},
+v3:{n:3,theme:{a:'#5A0E12',b:'#E2471B',c:'#FFB23F',glow:'#FFC46B'},
+ title:[['KERETA PANAS '],['BUNUH BATERI','#FFE14D'],['!']],
+ src:'Sumber: Apple – Maximizing Battery Life · Arizona State University (2018)',
+ scenes:[
+  {cap:'Selalu tinggal phone dalam kereta tengah panas terik? Bahaya weh!',hi:['kereta','panas','Bahaya'],expr:'hot',arm:'stop',prop:'v3s1'},
+  {cap:'Apple cakap, suhu sekeliling lebih 35°C boleh rosakkan kapasiti bateri secara kekal!',hi:['35°C','kekal!'],expr:'hot',arm:'point',prop:'v3s2'},
+  {cap:'Kereta bawah matahari? Dalam sejam je, suhu dalam kereta boleh naik lebih 45°C!',hi:['sejam','45°C!'],expr:'shock',hotf:true,arm:'up',prop:'v3s3'},
+  {cap:'Lagi teruk kalau cas masa tengah panas. Bateri cepat haus, cepat kembung!',hi:['cas','haus,','kembung!'],expr:'worried',hotf:true,arm:'point',prop:'v3s4'},
+  {cap:'Tips PonPon: bawa phone keluar, jangan letak atas dashboard, cas kat tempat sejuk. Follow untuk tips lagi!',hi:['keluar,','dashboard,','sejuk.','Follow'],expr:'cool',glasses:'on',arm:'wave',prop:'v3s5'}]}
+};
+
+/* ---------------- MASCOT: PonPon ---------------- */
+function mascot(o){
+ // o: t, amp, expr, glasses(0..1), arm, wet, hot, lt(local scene time)
+ const {t,amp,expr,gl,arm,lt}=o;
+ const blink=((t%3.3)<.12)||((t%7.1)>6.98)?0.12:1;
+ const talk=amp;
+ let eyeRY=26*blink, eyeRX=22, pupil=11, browY=0;
+ if(expr==='shock'){eyeRY=31*blink;eyeRX=25;pupil=8}
+ if(expr==='worried'){browY=1}
+ const look=Math.sin(t*1.3)*4;
+ // mouth
+ let mouth;
+ const open=talk>0.06;
+ if(open){const ry=6+talk*30, rx=expr==='shock'?18+talk*6:26-talk*4;
+  mouth=`<ellipse cx="200" cy="${292+ry*.3}" rx="${rx}" ry="${ry}" fill="#FF4F8B" stroke="#1a1033" stroke-width="5"/><ellipse cx="200" cy="${292+ry*.95}" rx="${rx*.55}" ry="${ry*.35}" fill="#FF9EC2"/>`;}
+ else if(expr==='shock') mouth=`<ellipse cx="200" cy="296" rx="13" ry="15" fill="#FF4F8B" stroke="#1a1033" stroke-width="5"/>`;
+ else if(expr==='worried'||expr==='hot') mouth=`<path d="M170 300 Q185 288 200 298 Q215 308 230 296" fill="none" stroke="#7DF9FF" stroke-width="8" stroke-linecap="round"/>`;
+ else mouth=`<path d="M168 286 Q200 322 232 286" fill="#FF4F8B" stroke="#7DF9FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const eye=(cx)=>`<g><ellipse cx="${cx}" cy="215" rx="${eyeRX}" ry="${eyeRY}" fill="#7DF9FF"/>
+   ${blink>.5?`<circle cx="${cx+look}" cy="${218}" r="${pupil}" fill="#0B0820"/><circle cx="${cx-7+look}" cy="205" r="7" fill="#fff"/><circle cx="${cx+8+look}" cy="226" r="3.5" fill="#fff"/>`:''}</g>`;
+ const brows=browY?`<path d="M128 170 L168 182 M272 170 L232 182" stroke="#7DF9FF" stroke-width="7" stroke-linecap="round"/>`:'';
+ // glasses slide down
+ const gy=lerp(-240,0,gl);
+ const glasses=gl>0?`<g transform="translate(0 ${gy})"><path d="M112 192 h80 q4 0 4 6 q-4 44 -44 44 q-40 0 -42 -44 z M208 192 h80 q4 0 2 6 q-2 44 -42 44 q-40 0 -44 -44 z" fill="#0B0820" stroke="#0B0820" stroke-width="6"/><path d="M192 202 h16" stroke="#0B0820" stroke-width="10"/><path d="M126 204 l26 0 M222 204 l26 0" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="M132 216 l12 0 M228 216 l12 0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/></g>`:'';
+ // arms
+ const wv=Math.sin(t*9)*22;
+ let L='M92 300 Q40 340 52 400', R='M308 300 Q360 340 348 400', lh=[52,404], rh=[348,404];
+ if(arm==='wave'){R=`M308 290 Q372 ${230+wv*.3} ${378+wv*.4} ${170+wv}`;rh=[378+wv*.4,166+wv];}
+ if(arm==='point'){const p=Math.sin(t*5)*6;R=`M308 280 Q380 230 ${398+p} ${160}`;rh=[398+p,156];}
+ if(arm==='up'){const p=Math.sin(t*10)*8;L=`M92 280 Q30 220 ${44-p} ${150}`;lh=[44-p,146];R=`M308 280 Q370 220 ${356+p} ${150}`;rh=[356+p,146];}
+ if(arm==='stop'){R='M308 290 Q380 280 392 220';rh=[392,214];}
+ const hand=([x,y])=>`<circle cx="${x}" cy="${y}" r="26" fill="#fff" stroke="#1a1033" stroke-width="7"/>`;
+ const sweat=(o.wet||expr==='hot'||o.hotf)?[0,1,2].map(i=>{const k=((t*1.1+i*.33)%1);return `<path transform="translate(${[60,330,345][i]} ${[110,90,170][i]+k*70}) scale(${1-k*.4})" d="M0 0 C-12 18 -12 30 0 30 C12 30 12 18 0 0z" fill="#8BE3FF" stroke="#1a1033" stroke-width="4" opacity="${1-k}"/>`}).join(''):'';
+ const blushOp=expr==='hot'?0.95:0.6;
+ const bodyA=expr==='hot'||o.hotf?'#FF6B6B':'#8B6CFF', bodyB=expr==='hot'||o.hotf?'#FFB347':'#4CC9FF';
+ const steam=(expr==='hot'||o.hotf)?[0,1,2].map(i=>{const k=((t*.8+i*.33)%1);return `<path d="M${150+i*50} ${20-k*80} q-14 -16 0 -32 q14 -16 0 -32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="${(1-k)*.8}"/>`}).join(''):'';
+ return `<svg width="400" height="540" viewBox="-20 -60 440 600" style="overflow:visible">
+ <defs><linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bodyA}"/><stop offset="1" stop-color="${bodyB}"/></linearGradient>
+ <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1650"/><stop offset="1" stop-color="#0E0A2A"/></linearGradient></defs>
+ ${steam}
+ <path d="${L}" fill="none" stroke="#1a1033" stroke-width="22" stroke-linecap="round"/><path d="${L}" fill="none" stroke="${bodyA}" stroke-width="10" stroke-linecap="round"/>
+ <rect x="140" y="430" width="38" height="60" rx="16" fill="#1a1033"/><rect x="222" y="430" width="38" height="60" rx="16" fill="#1a1033"/>
+ <ellipse cx="156" cy="492" rx="34" ry="16" fill="#fff" stroke="#1a1033" stroke-width="6"/><ellipse cx="244" cy="492" rx="34" ry="16" fill="#fff" stroke="#1a1033" stroke-width="6"/>
+ <rect x="80" y="40" width="240" height="410" rx="66" fill="url(#bd)" stroke="#1a1033" stroke-width="10"/>
+ <rect x="96" y="56" width="70" height="20" rx="10" fill="#fff" opacity=".35"/>
+ <rect x="104" y="92" width="192" height="300" rx="44" fill="url(#sc)" stroke="#1a1033" stroke-width="6"/>
+ <rect x="172" y="104" width="56" height="14" rx="7" fill="#0B0820"/><circle cx="214" cy="111" r="4" fill="#4CC9FF"/>
+ <circle cx="138" cy="270" r="18" fill="#FF6FA3" opacity="${blushOp}"/><circle cx="262" cy="270" r="18" fill="#FF6FA3" opacity="${blushOp}"/>
+ ${eye(152)}${eye(248)}${brows}${mouth}${glasses}
+ <rect x="170" y="404" width="60" height="12" rx="6" fill="#1a1033" opacity=".5"/>
+ ${hand(lh)}
+ <path d="${R}" fill="none" stroke="#1a1033" stroke-width="22" stroke-linecap="round"/><path d="${R}" fill="none" stroke="${bodyA}" stroke-width="10" stroke-linecap="round"/>
+ ${hand(rh)}${sweat}
+ </svg>`;
+}
+
+/* ---------------- PROPS ---------------- */
+const E=(c,s,st='')=>`<span class="emo" style="font-size:${s}px;${st}">${c}</span>`;
+const big=(txt,size,color='#fff',st='')=>`<div class="stroke" style="font-weight:700;font-size:${size}px;color:${color};line-height:1.02;text-align:center;${st}">${txt}</div>`;
+const center=(html,y,st='')=>`<div class="abs" style="left:0;right:0;top:${y}px;display:flex;justify-content:center;${st}">${html}</div>`;
+const count=(lt,d,to,dur=.9)=>Math.round(to*eo((lt-d)/dur));
+const stamp=(lt,d,txt,col,rot=-12)=>{const k=clamp((lt-d)*4);if(k<=0)return'';const s=lerp(2.4,1,eo(k));return `<div style="transform:rotate(${rot}deg) scale(${s});opacity:${k};border:12px solid ${col};color:${col};border-radius:28px;padding:6px 34px;font-weight:700;font-size:110px;background:rgba(255,255,255,.92);letter-spacing:4px">${txt}</div>`};
+const blender=(lt)=>{const sh=Math.sin(lt*70)*5*clamp(lt-.3);return `<svg width="300" height="380" viewBox="0 0 300 380" style="transform:translateX(${sh}px)"><path d="M60 40 h180 l-24 220 h-132 z" fill="#E9F7FF" fill-opacity=".85" stroke="#1a1033" stroke-width="10" stroke-linejoin="round"/><rect x="50" y="18" width="200" height="34" rx="14" fill="#1a1033"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=lt*14+i;return `<circle cx="${150+Math.cos(a)*55*rnd(i)}" cy="${170+Math.sin(a*1.3)*60*rnd(i+3)}" r="${10+rnd(i+9)*8}" fill="${i%2?'#FFD23F':'#C9D3E0'}" stroke="#1a1033" stroke-width="4"/>`}).join('')}<rect x="70" y="260" width="160" height="100" rx="24" fill="#FF5A5F" stroke="#1a1033" stroke-width="10"/><circle cx="150" cy="310" r="22" fill="#fff" stroke="#1a1033" stroke-width="7"/></svg>`};
+const statCard=(lt,d,num,unit,label,col,emo)=>{const s=pop(lt,d);return `<div class="card" style="${tf(s)}width:430px;padding:26px 20px;text-align:center"><div>${E(emo,90)}</div><div style="font-size:120px;font-weight:700;color:${col};-webkit-text-stroke:6px #1a1033;paint-order:stroke fill;line-height:1">${count(lt,d,num)}<span style="font-size:64px"> ${unit}</span></div><div style="font-size:52px;font-weight:600">${label}</div></div>`};
+const thermo=(lt,from,to,mark,d=.3)=>{const v=lerp(from,to,eo((lt-d)/1.6));const h=v/55*400;const shake=v>=to-.5?Math.sin(lt*40)*3:0;return `<svg width="220" height="600" viewBox="0 0 220 600" style="transform:translateX(${shake}px)"><rect x="70" y="20" width="80" height="460" rx="40" fill="#fff" stroke="#1a1033" stroke-width="12"/><rect x="88" y="${460-h}" width="44" height="${h+40}" rx="22" fill="#FF3B3B"/><circle cx="110" cy="510" r="70" fill="#FF3B3B" stroke="#1a1033" stroke-width="12"/><line x1="40" y1="${460-mark/55*400}" x2="180" y2="${460-mark/55*400}" stroke="#1a1033" stroke-width="8" stroke-dasharray="14 10"/></svg><div class="stroke abs" style="left:230px;top:${80+(1-v/55)*300}px;font-size:120px;font-weight:700;white-space:nowrap">${Math.round(v)}°C</div>`};
+const checkRow=(lt,d,emo,txt,bad)=>{const s=eo((lt-d)*3);return `<div class="card" style="display:flex;align-items:center;gap:26px;padding:18px 30px;width:900px;margin:12px 0;transform:translateX(${(1-s)*1200}px)">${E(emo,78)}<div style="flex:1;font-size:52px;font-weight:600;line-height:1.05">${txt}</div>${E(bad?'❌':'✅',70,`transform:scale(${pop(lt,d+.35)})`)}</div>`};
+
+const PROPS={
+ v1s1:(lt,t)=>{const sh=(t*2)%3;return center(`<div style="position:relative;transform:scale(${pop(lt,.05)}) rotate(${Math.sin(t*2)*6}deg)">${E('📱',360)}<div class="abs" style="left:${-80+sh*160}px;top:-20px;width:60px;height:420px;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(20deg)"></div></div>`,410)+
+   [0,1,2,3,4,5].map(i=>{const a=t*1.4+i*1.05,r=300;return `<div class="abs" style="left:${540+Math.cos(a)*r-45}px;top:${600+Math.sin(a)*r*.55-45}px;transform:scale(${pop(lt,.3+i*.1)})">${E(i%2?'🪙':'✨',90)}</div>`}).join('')+
+   center(big('ADA <span style="color:#FFD23F">EMAS</span>?!',130,'#fff',`transform:scale(${pop(lt,.6)})`),860)},
+ v1s2:(lt)=>center(`<div style="transform:scale(${pop(lt,0)})">${blender(lt)}</div>`,330)+center(big('PHONE + BLENDER 🌀',60,'#fff',`transform:scale(${pop(lt,.2)})`),300,'top:300px')+
+   `<div class="abs" style="left:80px;top:720px">${statCard(lt,2.4,36,'mg','EMAS','#FFC21A','🥇')}</div><div class="abs" style="left:570px;top:720px">${statCard(lt,3.8,90,'mg','PERAK','#C9D3E0','🥈')}</div>`,
+ v1s3:(lt)=>{const g1=eo((lt-.6)/.8),g2=eo((lt-1.6)/1.6);return center(big('SATU TAN 🆚 SATU TAN',70,'#fff',`transform:scale(${pop(lt,0)})`),330)+
+   `<div class="abs" style="left:120px;top:460px;width:840px;height:560px;display:flex;align-items:flex-end;justify-content:space-around">
+   <div style="text-align:center;width:330px"><div style="font-size:64px">${E('🪨',120)}</div><div style="margin:0 auto;width:150px;height:${16+g1*20}px;background:#FFD23F;border:8px solid #1a1033;border-radius:16px"></div><div class="stroke" style="font-size:50px;font-weight:700;margin-top:10px">Batu lombong</div></div>
+   <div style="text-align:center;width:330px"><div style="font-size:64px">${E('📱',120)}</div><div style="margin:0 auto;width:150px;height:${16+g2*330}px;background:linear-gradient(#FFF2A8,#FFC21A);border:8px solid #1a1033;border-radius:16px;box-shadow:0 0 ${g2*60}px #FFD23F"></div><div class="stroke" style="font-size:50px;font-weight:700;margin-top:10px">Phone lama</div></div></div>`+
+   `<div class="abs" style="left:150px;top:470px;transform:scale(${pop(lt,2.6)}) rotate(-8deg)">${big('100x',190,'#FFD23F')}</div>`},
+ v1s4:(lt,t)=>{const city=[0,1,2,3,4,5,6].map(i=>{const h=180+rnd(i)*260;return `<div style="width:110px;height:${h*eo((lt-i*.08)*2.5)}px;background:${i%2?'#3B2A80':'#5A3DB3'};border:7px solid #1a1033;border-radius:14px 14px 0 0;display:flex;flex-wrap:wrap;gap:10px;padding:14px;align-content:flex-start">${[0,1,2,3].map(j=>`<div style="width:28px;height:28px;background:${rnd(i*4+j+Math.floor(t*2))>.4?'#FFD966':'#22195A'};border-radius:6px"></div>`).join('')}</div>`}).join('');
+   return `<div class="abs" style="left:60px;top:520px;width:960px;height:480px;display:flex;align-items:flex-end;justify-content:space-between">${city}</div>`+
+   center(`<div style="display:flex;gap:10px;transform:scale(${pop(lt,.5)})">${['📱','📱','📱','📱','📱'].map((e,i)=>E(e,100,`transform:rotate(${(i-2)*18}deg) translateY(${Math.abs(i-2)*20}px)`)).join('')}</div>`,860)+
+   center(big('⛏️ LOMBONG BANDAR',104,'#FFD23F',`transform:scale(${pop(lt,.9)}) rotate(-3deg)`),360)},
+ v1s5:(lt,t)=>center(`<div style="display:flex;align-items:center;gap:60px;transform:scale(${pop(lt,0)})"><div style="position:relative">${E('🗑️',220)}<div class="abs" style="left:-10px;top:-10px">${E('❌',240,`opacity:${clamp((lt-.5)*3)}`)}</div></div>${E('➡️',120)}<div style="transform:rotate(${t*90}deg)">${E('♻️',240)}</div></div>`,380)+
+   center(big('KITAR SEMULA!',120,'#7CFF9B',`transform:scale(${pop(lt,1)})`),680)+
+   center(`<div style="transform:scale(${pop(lt,2.4)*(1+Math.sin(t*8)*.04)});background:#FF3B6B;border:10px solid #1a1033;border-radius:80px;padding:18px 60px;font-size:72px;font-weight:700;box-shadow:0 14px 0 #1a1033">➕ FOLLOW PONPON</div>`,860),
+
+ v2s1:(lt,t)=>{const fall=eo(lt/0.9);const spl=clamp((lt-.8)*2);return `<div class="abs" style="left:0;right:0;top:${300+fall*260}px;display:flex;justify-content:center;transform:rotate(${fall*200}deg)">${E('📱',200)}</div>`+
+   `<div class="abs" style="left:140px;top:640px;width:800px;height:200px;background:linear-gradient(#5BD0FF,#1F7FE0);border:10px solid #1a1033;border-radius:50%/40%"></div>`+
+   [0,1,2,3,4,5].map(i=>`<div class="abs" style="left:${520+(i-2.5)*90*spl}px;top:${640-Math.sin(spl*Math.PI)*(120+rnd(i)*100)}px;opacity:${spl<1?1:0}">${E('💧',70)}</div>`).join('')+
+   `<div class="abs" style="left:620px;top:780px;transform:scale(${pop(lt,1.6)})">${E('🍚',200)}</div>`+
+   center(stamp(lt,2.6,'MITOS!','#FF3B3B'),380)},
+ v2s2:(lt,t)=>center(`<div class="card" style="${tf(pop(lt,0))}width:900px;padding:34px 40px"><div style="font-size:44px;font-weight:600;color:#0C7BD6">📢 Pesanan rasmi Apple Support:</div><div style="font-size:72px;font-weight:700;line-height:1.05;margin-top:10px">“Jangan letak iPhone dalam beras.”</div></div>`,330)+
+   `<div class="abs" style="left:150px;top:600px;transform:scale(${pop(lt,1.2)})"><svg width="780" height="320" viewBox="0 0 780 320"><rect x="20" y="40" width="740" height="240" rx="80" fill="#2A2F4A" stroke="#1a1033" stroke-width="12"/><rect x="250" y="130" width="280" height="60" rx="30" fill="#0B0820"/>${[0,1,2,3,4,5,6,7,8].map(i=>{const k=clamp((lt-1.6-i*.15)*1.2);return `<ellipse cx="${lerp(60+rnd(i)*660,300+i*22,k)}" cy="${lerp(-10,160,k)}" rx="16" ry="9" fill="#FFF7E6" stroke="#1a1033" stroke-width="4" transform="rotate(${rnd(i+2)*90} ${lerp(60+rnd(i)*660,300+i*22,k)} ${lerp(-10,160,k)})"/>`}).join('')}</svg></div>`+
+   center(big('Habuk beras ➜ masuk port! ⚠️',62,'#FFE14D',`transform:scale(${pop(lt,2.4)})`),905),
+ v2s3:(lt)=>{const p=13*eo((lt-1)/1.5);const C=2*Math.PI*170;return center(`<div style="display:flex;align-items:center;gap:20px;transform:scale(${pop(lt,0)})">${E('⏳',110)}<div class="stroke" style="font-size:110px;font-weight:700">${count(lt,.2,48,.8)} JAM</div>${E('🍚',110)}</div>`,320)+
+   center(`<div style="position:relative;width:440px;height:440px;transform:scale(${pop(lt,.6)})"><svg width="440" height="440"><circle cx="220" cy="220" r="170" fill="#fff" stroke="#1a1033" stroke-width="12"/><circle cx="220" cy="220" r="170" fill="none" stroke="#DCEBFF" stroke-width="56"/><circle cx="220" cy="220" r="170" fill="none" stroke="#FF5A5F" stroke-width="56" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 220 220)" stroke-linecap="round"/></svg><div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a1033"><div style="font-size:120px;font-weight:700;line-height:1">${Math.round(p)}%</div><div style="font-size:40px;font-weight:600">air kering</div></div></div>`,500)+
+   center(big('87% air MASIH dalam phone 😱',60,'#FFE14D',`transform:scale(${pop(lt,2.8)})`),940)},
+ v2s4:(lt)=>`<div class="abs" style="left:90px;top:330px">${checkRow(lt,.2,'👇','Ketuk perlahan, port ke bawah')}${checkRow(lt,1.6,'🌬️','Biar kering di tempat berangin')}${checkRow(lt,3.2,'🔌','Jangan cas dulu',true)}${checkRow(lt,4.4,'💨','Jangan guna hair dryer',true)}</div>`,
+ v2s5:(lt,t)=>center(`<div style="transform:scale(${pop(lt,0)}) rotate(${Math.sin(t*6)*8}deg)">${E('🔧',260)}</div>`,330)+center(big('MASIH ROSAK?<br><span style="color:#7FE7FF">JUMPA KEDAI REPAIR</span>',86,'#fff',`transform:scale(${pop(lt,.4)})`),620)+
+   center(`<div style="transform:scale(${pop(lt,1.8)*(1+Math.sin(t*8)*.04)});background:#FF3B6B;border:10px solid #1a1033;border-radius:80px;padding:18px 60px;font-size:72px;font-weight:700;box-shadow:0 14px 0 #1a1033">📤 SHARE KAT KAWAN</div>`,880),
+
+ v3s1:(lt,t)=>{const r=t*40;return `<div class="abs" style="left:640px;top:260px;transform:scale(${pop(lt,0)}) rotate(${r}deg)">${E('☀️',260)}</div>`+
+   center(`<div style="position:relative;transform:scale(${pop(lt,.3)})">${E('🚗',380)}<div class="abs" style="left:150px;top:80px;transform:rotate(-10deg)">${E('📱',90)}</div></div>`,520)+
+   [0,1,2].map(i=>`<svg class="abs" style="left:${300+i*170}px;top:${420-((t*60+i*30)%60)}px" width="80" height="140"><path d="M40 130 q-25 -20 0 -40 q25 -20 0 -40 q-25 -20 0 -40" fill="none" stroke="#FFE14D" stroke-width="10" stroke-linecap="round" opacity=".9"/></svg>`).join('')+
+   center(stamp(lt,2,'BAHAYA!','#E2141B',-8),830)},
+ v3s2:(lt)=>`<div class="abs" style="left:110px;top:330px;transform:scale(${pop(lt,0)})">${thermo(lt,25,36,35,.2)}</div>`+
+   `<div class="abs" style="left:560px;top:620px;transform:scale(${pop(lt,1.6)})"><svg width="360" height="200" viewBox="0 0 360 200"><rect x="10" y="20" width="300" height="160" rx="30" fill="#fff" stroke="#1a1033" stroke-width="12"/><rect x="310" y="70" width="36" height="60" rx="10" fill="#1a1033"/><rect x="30" y="40" width="${lerp(260,90,eo((lt-2.2)/1.4))}" height="120" rx="18" fill="${lt>3?'#FF3B3B':'#3BD16F'}"/><path d="M150 10 l-20 70 l40 20 l-30 90" fill="none" stroke="#1a1033" stroke-width="10" opacity="${clamp((lt-3)*3)}"/></svg></div>`+
+   center(stamp(lt,3.4,'ROSAK KEKAL','#E2141B',-6),830),
+ v3s3:(lt,t)=>`<div class="abs" style="left:110px;top:330px;transform:scale(${pop(lt,0)})">${thermo(lt,30,47,45,.8)}</div>`+
+   `<div class="abs" style="left:600px;top:700px;transform:scale(${pop(lt,.2)})"><div style="display:flex;align-items:center;gap:10px">${E('⏰',110,`transform:rotate(${Math.sin(t*30)*10}deg)`)}<span class="stroke" style="font-size:80px;font-weight:700">1 JAM</span></div></div>`+
+   `<div class="abs" style="left:620px;top:860px;transform:scale(${pop(lt,.5)})">${E('🚗',150)}${E('🔥',110,`transform:scale(${1+Math.sin(t*12)*.1})`)}</div>`,
+ v3s4:(lt,t)=>{const sw=eo((lt-1.2)/1.5);return center(`<div style="display:flex;align-items:center;gap:30px;transform:scale(${pop(lt,0)})">${E('🔌',150)}${E('⚡',120,`opacity:${.5+.5*Math.sin(t*20)}`)}${E('🔥',150)}</div>`,330)+
+   center(`<svg width="560" height="360" viewBox="0 0 560 360" style="transform:scale(${pop(lt,.6)})"><rect x="40" y="${80-sw*40}" width="440" height="${200+sw*80}" rx="${40+sw*100}" fill="#3BD16F" stroke="#1a1033" stroke-width="14"/><rect x="480" y="140" width="40" height="80" rx="12" fill="#1a1033"/><path d="M260 ${120-sw*20} l-40 70 h60 l-40 70" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>`,540)+
+   center(big('CEPAT HAUS · CEPAT KEMBUNG',64,'#FFE14D',`transform:scale(${pop(lt,2.6)})`),905)},
+ v3s5:(lt)=>`<div class="abs" style="left:90px;top:330px">${checkRow(lt,.3,'🏃','Bawa phone keluar kereta')}${checkRow(lt,1.6,'🚘','Jangan letak atas dashboard',true)}${checkRow(lt,2.8,'❄️','Cas kat tempat sejuk')}</div>`+
+   center(`<div style="transform:scale(${pop(lt,4)});background:#FF3B6B;border:10px solid #1a1033;border-radius:80px;padding:18px 60px;font-size:72px;font-weight:700;box-shadow:0 14px 0 #1a1033">➕ FOLLOW PONPON</div>`,840)
+};
+
+/* ---------------- CAPTIONS ---------------- */
+function captionHTML(sc,lt,vLen,vOff){
+ const words=sc.cap.split(' ');const lens=words.map(w=>w.length+1);const tot=lens.reduce((a,b)=>a+b,0);
+ const p=clamp((lt-vOff)/vLen);let acc=0,cur=0;for(let i=0;i<words.length;i++){acc+=lens[i];if(acc/tot>=p){cur=i;break}cur=i}
+ // chunks of up to 4 words
+ const chunks=[];let c=[];words.forEach((w,i)=>{c.push(i);if(c.length>=4||/[.!?,]$/.test(w)&&c.length>=2){chunks.push(c);c=[]}});if(c.length)chunks.push(c);
+ const ch=chunks.find(c=>c.includes(cur))||chunks[chunks.length-1];
+ const ci=chunks.indexOf(ch);const cStartWord=ch[0];
+ // pop when chunk starts
+ let cStartT=0;{let a=0;for(let i=0;i<cStartWord;i++)a+=lens[i];cStartT=vOff+a/tot*vLen}
+ const s=back((lt-cStartT)*6);
+ if(lt<vOff-.05)return'';
+ return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;transform:scale(${s});max-width:980px">${ch.map(i=>{const w=words[i];const isHi=sc.hi.includes(w);const on=i===cur;return `<span class="stroke" style="font-size:${on?96:88}px;font-weight:700;color:${on?'#FFE14D':isHi?'#7DF9FF':'#fff'};display:inline-block;transform:translateY(${on?-6:0}px) rotate(${on?-2:0}deg)">${w}</span>`}).join('')}</div>`;
+}
+
+/* ---------------- DRAW ---------------- */
+let VID,TL;
+window.setup=(vid,tl)=>{VID=VIDEOS[vid];TL=tl;};
+window.draw=(t)=>{
+ const th=VID.theme;const f=Math.min(TL.amp.length-1,Math.floor(t*30));const amp=TL.amp[f];
+ let si=TL.scenes.findIndex(s=>t>=s.start&&t<s.end);if(si<0)si=TL.scenes.length-1;
+ const S=TL.scenes[si], sc=VID.scenes[si], lt=t-S.start, outK=clamp((S.end-t)/.18);
+ // background
+ const rays=[...Array(14)].map((_,i)=>{const a=i*360/14+t*8;return `<div class="abs" style="left:540px;top:1180px;width:1800px;height:120px;transform-origin:0 50%;transform:rotate(${a}deg);background:linear-gradient(90deg,${th.glow}22,transparent);clip-path:polygon(0 50%,100% 0,100% 100%)"></div>`}).join('');
+ const dots=[...Array(18)].map((_,i)=>{const x=rnd(i)*1080,y=((rnd(i+40)*1920)-t*(30+rnd(i+7)*60))%1920;const yy=y<0?y+1920:y;const s=20+rnd(i+3)*50;return `<div class="abs" style="left:${x}px;top:${yy}px;width:${s}px;height:${s}px;border-radius:${i%3?'50%':'12px'};background:${i%2?th.c:'#fff'};opacity:.13;transform:rotate(${t*40+i*20}deg)"></div>`}).join('');
+ const bg=`<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 62%,${th.b} 0%,${th.a} 70%)"></div>${rays}${dots}`;
+ // transition flash
+ const tr=si>0?clamp(1-lt/.35):0;
+ const wipe=tr>0?`<div class="abs" style="left:540px;top:700px;width:${2600*eo(1-tr)}px;height:${2600*eo(1-tr)}px;margin-left:${-1300*eo(1-tr)}px;margin-top:${-1300*eo(1-tr)}px;border-radius:50%;border:${80*tr}px solid ${th.c};opacity:${tr}"></div>`:'';
+ // header
+ const hk=back(t*2.4);
+ const header=`<div class="abs" style="left:0;right:0;top:70px;display:flex;flex-direction:column;align-items:center;gap:16px;transform:scale(${hk})">
+   <div style="background:#1a1033;border:6px solid ${th.c};border-radius:50px;padding:8px 34px;font-size:40px;font-weight:600;letter-spacing:2px">📱 FAKTA PONPON · <span style="color:${th.c}">#${VID.n}</span></div>
+   <div class="stroke" style="font-size:68px;font-weight:700;text-align:center;line-height:1;white-space:nowrap;transform:rotate(${Math.sin(t*2)*1.2}deg)">${VID.title.map(([s,c])=>`<span style="color:${c||'#fff'}">${s}</span>`).join('')}</div></div>`;
+ // progress bar
+ const prog=`<div class="abs" style="left:60px;right:60px;top:30px;height:14px;border-radius:7px;background:#ffffff33"><div style="width:${t/30*100}%;height:100%;border-radius:7px;background:${th.c}"></div></div>`;
+ // prop
+ const prop=`<div class="abs" style="inset:0;opacity:${outK};transform:translateY(${(1-outK)*-40+20}px)">${PROPS[sc.prop](lt,t)}</div>`;
+ // mascot
+ let gl=0;if(sc.glasses==='on')gl=eo(lt/.4);if(sc.glasses==='intro')gl=lt<2.2?1-eo((lt-1.6)/.5):0;if(sc.glasses==='intro'&&lt<.4)gl=1;
+ const bounce=Math.abs(Math.sin(t*4.2))*-26*(.5+amp*.8);const sq=1+Math.sin(t*8.4)*.025;
+ const enter=si===0?back(t*1.8):1;
+ const tilt=Math.sin(t*2.1)*4+(sc.arm==='stop'?-4:0);
+ const masc=`<div class="abs" style="left:${330}px;top:${1040}px;transform:translateY(${bounce+(1-enter)*700}px) rotate(${tilt}deg) scale(${sq*1.12},${(2-sq)*1.12});transform-origin:50% 100%">
+   <div class="abs" style="left:60px;top:500px;width:300px;height:40px;border-radius:50%;background:#0006;transform:scale(${1+bounce/120})"></div>${mascot({t,amp,expr:sc.expr,gl,arm:sc.arm,wet:sc.wet,hotf:sc.hotf,lt})}</div>`;
+ // caption
+ const cap=`<div class="abs" style="left:0;right:0;top:1580px;display:flex;justify-content:center">${captionHTML(sc,lt,S.vLen,S.vStart-S.start)}</div>`;
+ const src=`<div class="abs" style="left:40px;right:40px;bottom:28px;text-align:center;font-size:26px;font-weight:500;opacity:.75">${VID.src}</div>`;
+ document.getElementById('root').innerHTML=bg+wipe+prog+header+prop+masc+cap+src;
+};
+</script></body></html>
