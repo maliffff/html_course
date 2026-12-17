@@ -1,76 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900">
   <defs>
-    <radialGradient id="bg" cx=".5" cy=".48" r=".5">
-      <stop offset="0" stop-color="#E10600" stop-opacity=".35"/><stop offset="1" stop-color="#E10600" stop-opacity="0"/>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#E10600" stop-opacity=".45"/><stop offset="1" stop-color="#E10600" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="body" x1="0" y1="0" x2=".6" y2="1">
-      <stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#C40500"/>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2A2A"/><stop offset="1" stop-color="#0A0A0A"/>
     </linearGradient>
-    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0A0A0A"/>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A0000"/><stop offset=".55" stop-color="#E10600"/><stop offset="1" stop-color="#FF7A6E"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE3D1"/><stop offset="1" stop-color="#F6C7AC"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B2B2B"/><stop offset="1" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9A9A9A"/><stop offset=".5" stop-color="#F2F2F2"/><stop offset="1" stop-color="#9A9A9A"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="800" fill="#0E0E0E"/>
-  <circle cx="400" cy="400" r="330" fill="url(#bg)"/>
-  <ellipse cx="400" cy="640" rx="150" ry="18" fill="#000" opacity=".55"/>
 
-  <!-- ekor kabel kecil berpintal -->
-  <path d="M540 560 q40 0 40 -30 q0 -25 -22 -25 q-22 0 -18 22 q6 30 50 20" fill="none" stroke="#E10600" stroke-width="14" stroke-linecap="round"/>
-  <rect x="582" y="530" width="30" height="26" rx="7" fill="#FFFFFF" transform="rotate(-15 597 543)"/>
-  <rect x="610" y="536" width="12" height="12" rx="3" fill="#BBBBBB" transform="rotate(-15 597 543)"/>
+  <rect width="800" height="900" fill="#0E0E0E"/>
+  <circle cx="400" cy="400" r="360" fill="url(#bg)"/>
+  <!-- percikan -->
+  <g fill="#FFFFFF">
+    <path d="M130 250 l10 -24 l3 16 l16 -5 l-13 26 l-3 -13 Z"/>
+    <path d="M650 520 l9 -20 l3 13 l13 -4 l-11 22 l-2 -11 Z"/>
+    <circle cx="160" cy="560" r="4"/><circle cx="690" cy="200" r="5"/><circle cx="620" cy="140" r="3"/>
+  </g>
+  <ellipse cx="400" cy="790" rx="170" ry="20" fill="#000" opacity=".6"/>
 
-  <!-- antena petir kecil (rambut) -->
-  <rect x="393" y="205" width="14" height="32" rx="7" fill="#C40500"/>
-  <path d="M408 140 L376 190 L398 190 L386 225 L424 172 L402 172 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <!-- ===== KAKI ===== -->
+  <rect x="345" y="660" width="45" height="90" rx="14" fill="#1A1A1A"/>
+  <rect x="410" y="660" width="45" height="90" rx="14" fill="#1A1A1A"/>
+  <!-- kasut -->
+  <path d="M318 770 q0 -32 30 -32 h36 q10 0 10 14 v18 z" fill="#FFFFFF"/>
+  <path d="M318 770 h76 v10 q0 6 -6 6 h-64 q-6 0 -6 -6 z" fill="#E10600"/>
+  <path d="M482 770 q0 -32 -30 -32 h-36 q-10 0 -10 14 v18 z" fill="#FFFFFF"/>
+  <path d="M482 770 h-76 v10 q0 6 6 6 h64 q6 0 6 -6 z" fill="#E10600"/>
 
-  <!-- kaki -->
-  <ellipse cx="350" cy="625" rx="40" ry="22" fill="#A30400"/>
-  <ellipse cx="450" cy="625" rx="40" ry="22" fill="#A30400"/>
+  <!-- ===== BADAN (jaket) ===== -->
+  <path d="M320 520 q80 -40 160 0 l22 150 q-102 20 -204 0 z" fill="url(#jacket)"/>
+  <!-- t-shirt putih tengah -->
+  <path d="M378 505 h44 l10 165 h-64 z" fill="#FFFFFF"/>
+  <!-- logo petir merah kat baju -->
+  <path d="M404 560 l-14 26 h11 l-6 22 l18 -30 h-11 l6 -18 z" fill="#E10600"/>
+  <!-- kolar merah -->
+  <path d="M378 505 l-34 18 l26 40 z" fill="#E10600"/>
+  <path d="M422 505 l34 18 l-26 40 z" fill="#E10600"/>
+  <!-- tali pinggang alat -->
+  <rect x="300" y="640" width="200" height="26" rx="8" fill="#E10600"/>
+  <rect x="388" y="642" width="24" height="22" rx="4" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="318" y="650" width="34" height="40" rx="6" fill="#B00500"/>
+  <rect x="448" y="650" width="34" height="40" rx="6" fill="#B00500"/>
+  <rect x="326" y="634" width="6" height="22" rx="2" fill="#DDDDDD"/>
+  <rect x="336" y="630" width="6" height="26" rx="2" fill="#FFFFFF"/>
+  <!-- badge nama -->
+  <rect x="436" y="560" width="46" height="20" rx="4" fill="#FFFFFF"/>
+  <text x="459" y="575" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="12" fill="#0E0E0E">FIX</text>
 
-  <!-- badan: phone chubby -->
-  <rect x="255" y="230" width="290" height="390" rx="95" fill="url(#body)"/>
-  <rect x="255" y="230" width="290" height="390" rx="95" fill="none" stroke="#FF6A60" stroke-width="3" opacity=".5"/>
-  <path d="M290 330 Q290 268 345 255" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+  <!-- ===== TANGAN KIRI (pinggang) ===== -->
+  <path d="M325 530 q-45 30 -40 90 q2 20 22 20" fill="none" stroke="#1E1E1E" stroke-width="40" stroke-linecap="round"/>
+  <path d="M290 600 l10 -6" stroke="#E10600" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="312" cy="636" r="20" fill="url(#skin)"/>
 
-  <!-- skrin muka -->
-  <rect x="285" y="268" width="230" height="290" rx="70" fill="url(#scr)"/>
-  <rect x="372" y="284" width="56" height="16" rx="8" fill="#000"/>
-  <circle cx="416" cy="292" r="4" fill="#E10600"/>
+  <!-- ===== TANGAN KANAN angkat sepana ===== -->
+  <path d="M478 535 q60 -10 85 -70" fill="none" stroke="#1E1E1E" stroke-width="40" stroke-linecap="round"/>
+  <path d="M548 488 l8 -12" stroke="#E10600" stroke-width="40" stroke-linecap="round"/>
+  <!-- screwdriver -->
+  <g transform="rotate(28 566 460)">
+    <rect x="560" y="250" width="12" height="130" rx="4" fill="url(#metal)"/>
+    <path d="M560 250 l6 -22 l6 22 z" fill="#DDDDDD"/>
+    <rect x="550" y="372" width="32" height="100" rx="14" fill="#E10600"/>
+    <rect x="558" y="385" width="4" height="74" rx="2" fill="#FF6A60"/>
+    <rect x="570" y="385" width="4" height="74" rx="2" fill="#B00500"/>
+    <rect x="550" y="372" width="32" height="12" rx="4" fill="#0E0E0E"/>
+  </g>
+  <circle cx="566" cy="460" r="24" fill="url(#skin)"/>
+  <path d="M548 452 q18 -10 36 0" fill="none" stroke="#D9A88C" stroke-width="3" stroke-linecap="round"/>
 
-  <!-- mata besar -->
-  <ellipse cx="350" cy="400" rx="30" ry="38" fill="#FFFFFF"/>
-  <ellipse cx="450" cy="400" rx="30" ry="38" fill="#FFFFFF"/>
-  <ellipse cx="354" cy="406" rx="21" ry="27" fill="#0E0E0E"/>
-  <ellipse cx="446" cy="406" rx="21" ry="27" fill="#0E0E0E"/>
-  <circle cx="362" cy="394" r="9" fill="#FFFFFF"/>
-  <circle cx="454" cy="394" r="9" fill="#FFFFFF"/>
-  <circle cx="348" cy="418" r="4" fill="#FFFFFF" opacity=".8"/>
-  <circle cx="440" cy="418" r="4" fill="#FFFFFF" opacity=".8"/>
+  <!-- leher -->
+  <rect x="384" y="470" width="32" height="40" rx="10" fill="#F0BFA2"/>
+
+  <!-- ===== RAMBUT BELAKANG ===== -->
+  <path d="M245 330 L210 250 L265 255 L240 170 L310 205 L315 120 L370 175 L400 95 L430 175 L490 120 L490 205 L560 170 L535 255 L590 250 L555 330 Q560 420 470 460 L330 460 Q240 420 245 330 Z" fill="url(#hair)"/>
+
+  <!-- telinga -->
+  <ellipse cx="270" cy="350" rx="20" ry="28" fill="#F6C7AC"/>
+  <ellipse cx="530" cy="350" rx="20" ry="28" fill="#F6C7AC"/>
+
+  <!-- ===== MUKA ===== -->
+  <path d="M275 300 Q275 200 400 200 Q525 200 525 300 Q525 400 470 450 Q430 485 400 485 Q370 485 330 450 Q275 400 275 300 Z" fill="url(#skin)"/>
+
+  <!-- mata kiri -->
+  <g>
+    <ellipse cx="348" cy="355" rx="38" ry="46" fill="#FFFFFF"/>
+    <ellipse cx="352" cy="360" rx="30" ry="40" fill="url(#iris)"/>
+    <ellipse cx="352" cy="362" rx="14" ry="20" fill="#1A0000"/>
+    <ellipse cx="362" cy="342" rx="11" ry="13" fill="#FFFFFF"/>
+    <circle cx="340" cy="380" r="5" fill="#FFFFFF" opacity=".9"/>
+    <path d="M306 330 Q345 300 392 322" fill="none" stroke="#0E0E0E" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <!-- mata kanan -->
+  <g>
+    <ellipse cx="452" cy="355" rx="38" ry="46" fill="#FFFFFF"/>
+    <ellipse cx="448" cy="360" rx="30" ry="40" fill="url(#iris)"/>
+    <ellipse cx="448" cy="362" rx="14" ry="20" fill="#1A0000"/>
+    <ellipse cx="458" cy="342" rx="11" ry="13" fill="#FFFFFF"/>
+    <circle cx="436" cy="380" r="5" fill="#FFFFFF" opacity=".9"/>
+    <path d="M408 322 Q455 300 494 330" fill="none" stroke="#0E0E0E" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <!-- kening yakin -->
+  <path d="M318 296 L380 306" stroke="#0E0E0E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M482 296 L420 306" stroke="#0E0E0E" stroke-width="8" stroke-linecap="round"/>
 
   <!-- pipi -->
-  <ellipse cx="318" cy="460" rx="20" ry="12" fill="#E10600" opacity=".85"/>
-  <ellipse cx="482" cy="460" rx="20" ry="12" fill="#E10600" opacity=".85"/>
-
-  <!-- mulut kecil -->
-  <path d="M386 456 Q393 466 400 458 Q407 466 414 456" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- bateri kecil = cas penuh -->
-  <g transform="translate(372 505)">
-    <rect width="50" height="20" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-    <rect x="4" y="4" width="42" height="12" rx="2" fill="#E10600"/>
-    <rect x="51" y="6" width="5" height="8" rx="2" fill="#FFFFFF"/>
+  <ellipse cx="320" cy="412" rx="22" ry="10" fill="#FF6B6B" opacity=".45"/>
+  <ellipse cx="480" cy="412" rx="22" ry="10" fill="#FF6B6B" opacity=".45"/>
+  <!-- plaster kat pipi (tukang repair) -->
+  <g transform="rotate(-20 478 425)">
+    <rect x="456" y="417" width="44" height="16" rx="7" fill="#FFFFFF"/>
+    <rect x="471" y="417" width="14" height="16" fill="#F1F1F1"/>
   </g>
 
-  <!-- tangan kontot -->
-  <ellipse cx="252" cy="470" rx="24" ry="30" fill="#C40500" transform="rotate(25 252 470)"/>
-  <ellipse cx="552" cy="430" rx="24" ry="30" fill="#C40500" transform="rotate(-35 552 430)"/>
+  <!-- mulut senyum + taring -->
+  <path d="M374 420 Q400 452 426 420 Z" fill="#7A0A0A"/>
+  <path d="M380 424 Q400 446 420 424" fill="#FF7A7A" opacity=".0"/>
+  <path d="M382 421 L388 431 L394 422 Z" fill="#FFFFFF"/>
+  <path d="M374 420 Q400 428 426 420" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round"/>
 
-  <!-- percikan kecil -->
-  <g fill="#FFFFFF">
-    <path d="M590 300 l8 -18 l2 12 l12 -4 l-10 20 l-2 -10 Z"/>
-    <path d="M205 340 l6 -14 l2 9 l9 -3 l-8 16 l-1 -8 Z"/>
-    <circle cx="615" cy="360" r="4"/><circle cx="190" cy="400" r="3"/>
+  <!-- ===== RAMBUT DEPAN (poni) ===== -->
+  <path d="M268 300 Q270 190 400 185 Q530 190 532 300 L512 262 L500 300 L470 238 L452 290 L425 230 L400 280 L378 228 L350 288 L330 240 L302 300 L290 262 Z" fill="url(#hair)"/>
+  <!-- jalur merah kat rambut -->
+  <path d="M425 230 L400 280 L408 236 Q420 200 470 205 Z" fill="#E10600"/>
+  <path d="M440 200 L470 238 L455 205 Z" fill="#E10600"/>
+  <!-- kilat rambut -->
+  <path d="M320 225 Q360 200 400 200" fill="none" stroke="#5A5A5A" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+
+  <!-- ===== GOGGLE atas kepala ===== -->
+  <path d="M262 240 Q400 170 538 240" fill="none" stroke="#0E0E0E" stroke-width="20"/>
+  <path d="M262 240 Q400 170 538 240" fill="none" stroke="#E10600" stroke-width="6"/>
+  <g>
+    <circle cx="352" cy="200" r="36" fill="#1A1A1A" stroke="#BBBBBB" stroke-width="6"/>
+    <circle cx="352" cy="200" r="26" fill="#E10600"/>
+    <path d="M336 188 q10 -12 24 -8" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="448" cy="200" r="36" fill="#1A1A1A" stroke="#BBBBBB" stroke-width="6"/>
+    <circle cx="448" cy="200" r="26" fill="#E10600"/>
+    <path d="M432 188 q10 -12 24 -8" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <rect x="386" y="192" width="28" height="14" rx="5" fill="#BBBBBB"/>
   </g>
 
-  <text x="400" y="725" text-anchor="middle" font-family="Poppins, Arial Black, Arial" font-weight="900" font-size="50" fill="#FFFFFF">ZAPPY</text>
+  <!-- nama -->
+  <text x="400" y="862" text-anchor="middle" font-family="Poppins, Arial Black, Arial" font-weight="900" font-size="60" fill="#FFFFFF" letter-spacing="2">MR.<tspan fill="#E10600">FIX</tspan></text>
 </svg>
