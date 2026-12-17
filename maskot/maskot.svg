@@ -1,102 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#FFC400"/>
+    <radialGradient id="bg" cx=".5" cy=".48" r=".5">
+      <stop offset="0" stop-color="#E10600" stop-opacity=".35"/><stop offset="1" stop-color="#E10600" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#C40500"/>
     </linearGradient>
     <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2B2F45"/><stop offset="1" stop-color="#14161F"/>
+      <stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0A0A0A"/>
     </linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="#FFF6B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6B0" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="800" height="900" fill="#FFF9E8"/>
-  <circle cx="400" cy="430" r="330" fill="url(#glow)"/>
+  <rect width="800" height="800" fill="#0E0E0E"/>
+  <circle cx="400" cy="400" r="330" fill="url(#bg)"/>
+  <ellipse cx="400" cy="640" rx="150" ry="18" fill="#000" opacity=".55"/>
 
-  <!-- ekor: kabel charger zigzag + plug -->
-  <path d="M560 690 L640 690 L615 640 L700 640 L675 585 L730 560" fill="none" stroke="#1E1E1E" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M560 690 L640 690 L615 640 L700 640 L675 585 L730 560" fill="none" stroke="#FFD21F" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
-  <g transform="translate(730 560) rotate(-25)">
-    <rect x="-6" y="-26" width="52" height="52" rx="10" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="7"/>
-    <rect x="46" y="-12" width="22" height="24" rx="4" fill="#C9CED8" stroke="#1E1E1E" stroke-width="6"/>
-  </g>
+  <!-- ekor kabel kecil berpintal -->
+  <path d="M540 560 q40 0 40 -30 q0 -25 -22 -25 q-22 0 -18 22 q6 30 50 20" fill="none" stroke="#E10600" stroke-width="14" stroke-linecap="round"/>
+  <rect x="582" y="530" width="30" height="26" rx="7" fill="#FFFFFF" transform="rotate(-15 597 543)"/>
+  <rect x="610" y="536" width="12" height="12" rx="3" fill="#BBBBBB" transform="rotate(-15 597 543)"/>
 
-  <!-- telinga antena (petir) -->
-  <g stroke="#1E1E1E" stroke-width="8" stroke-linejoin="round">
-    <path d="M300 230 L250 120 L285 130 L235 30 L330 150 L295 145 L335 220 Z" fill="url(#body)"/>
-    <path d="M500 230 L550 120 L515 130 L565 30 L470 150 L505 145 L465 220 Z" fill="url(#body)"/>
-    <path d="M235 30 L262 82 L280 70 Z" fill="#1E1E1E"/>
-    <path d="M565 30 L538 82 L520 70 Z" fill="#1E1E1E"/>
-  </g>
+  <!-- antena petir kecil (rambut) -->
+  <rect x="393" y="205" width="14" height="32" rx="7" fill="#C40500"/>
+  <path d="M408 140 L376 190 L398 190 L386 225 L424 172 L402 172 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
 
   <!-- kaki -->
-  <g stroke="#1E1E1E" stroke-width="8">
-    <ellipse cx="335" cy="745" rx="55" ry="30" fill="#FFC400"/>
-    <ellipse cx="465" cy="745" rx="55" ry="30" fill="#FFC400"/>
+  <ellipse cx="350" cy="625" rx="40" ry="22" fill="#A30400"/>
+  <ellipse cx="450" cy="625" rx="40" ry="22" fill="#A30400"/>
+
+  <!-- badan: phone chubby -->
+  <rect x="255" y="230" width="290" height="390" rx="95" fill="url(#body)"/>
+  <rect x="255" y="230" width="290" height="390" rx="95" fill="none" stroke="#FF6A60" stroke-width="3" opacity=".5"/>
+  <path d="M290 330 Q290 268 345 255" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+
+  <!-- skrin muka -->
+  <rect x="285" y="268" width="230" height="290" rx="70" fill="url(#scr)"/>
+  <rect x="372" y="284" width="56" height="16" rx="8" fill="#000"/>
+  <circle cx="416" cy="292" r="4" fill="#E10600"/>
+
+  <!-- mata besar -->
+  <ellipse cx="350" cy="400" rx="30" ry="38" fill="#FFFFFF"/>
+  <ellipse cx="450" cy="400" rx="30" ry="38" fill="#FFFFFF"/>
+  <ellipse cx="354" cy="406" rx="21" ry="27" fill="#0E0E0E"/>
+  <ellipse cx="446" cy="406" rx="21" ry="27" fill="#0E0E0E"/>
+  <circle cx="362" cy="394" r="9" fill="#FFFFFF"/>
+  <circle cx="454" cy="394" r="9" fill="#FFFFFF"/>
+  <circle cx="348" cy="418" r="4" fill="#FFFFFF" opacity=".8"/>
+  <circle cx="440" cy="418" r="4" fill="#FFFFFF" opacity=".8"/>
+
+  <!-- pipi -->
+  <ellipse cx="318" cy="460" rx="20" ry="12" fill="#E10600" opacity=".85"/>
+  <ellipse cx="482" cy="460" rx="20" ry="12" fill="#E10600" opacity=".85"/>
+
+  <!-- mulut kecil -->
+  <path d="M386 456 Q393 466 400 458 Q407 466 414 456" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- bateri kecil = cas penuh -->
+  <g transform="translate(372 505)">
+    <rect width="50" height="20" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="4" y="4" width="42" height="12" rx="2" fill="#E10600"/>
+    <rect x="51" y="6" width="5" height="8" rx="2" fill="#FFFFFF"/>
   </g>
 
-  <!-- badan smartphone -->
-  <rect x="230" y="200" width="340" height="540" rx="70" fill="url(#body)" stroke="#1E1E1E" stroke-width="10"/>
-  <!-- butang sisi -->
-  <rect x="566" y="300" width="14" height="60" rx="6" fill="#1E1E1E"/>
-  <rect x="220" y="290" width="14" height="40" rx="6" fill="#1E1E1E"/>
-  <rect x="220" y="340" width="14" height="40" rx="6" fill="#1E1E1E"/>
+  <!-- tangan kontot -->
+  <ellipse cx="252" cy="470" rx="24" ry="30" fill="#C40500" transform="rotate(25 252 470)"/>
+  <ellipse cx="552" cy="430" rx="24" ry="30" fill="#C40500" transform="rotate(-35 552 430)"/>
 
-  <!-- skrin = muka -->
-  <rect x="262" y="235" width="276" height="400" rx="46" fill="url(#scr)"/>
-  <!-- notch / kamera -->
-  <rect x="360" y="250" width="80" height="22" rx="11" fill="#000"/>
-  <circle cx="420" cy="261" r="6" fill="#3A6BFF"/>
-  <!-- status bar -->
-  <text x="285" y="272" font-family="Arial" font-weight="700" font-size="16" fill="#FFF">9:41</text>
-  <g transform="translate(478 258)">
-    <rect width="34" height="16" rx="4" fill="none" stroke="#FFF" stroke-width="2.5"/>
-    <rect x="3" y="3" width="24" height="10" rx="2" fill="#4BE37A"/>
-    <rect x="35" y="5" width="3" height="6" rx="1" fill="#FFF"/>
+  <!-- percikan kecil -->
+  <g fill="#FFFFFF">
+    <path d="M590 300 l8 -18 l2 12 l12 -4 l-10 20 l-2 -10 Z"/>
+    <path d="M205 340 l6 -14 l2 9 l9 -3 l-8 16 l-1 -8 Z"/>
+    <circle cx="615" cy="360" r="4"/><circle cx="190" cy="400" r="3"/>
   </g>
 
-  <!-- mata -->
-  <g>
-    <ellipse cx="345" cy="430" rx="40" ry="48" fill="#FFFFFF"/>
-    <ellipse cx="455" cy="430" rx="40" ry="48" fill="#FFFFFF"/>
-    <ellipse cx="352" cy="438" rx="24" ry="30" fill="#14161F"/>
-    <ellipse cx="448" cy="438" rx="24" ry="30" fill="#14161F"/>
-    <circle cx="362" cy="424" r="10" fill="#FFF"/>
-    <circle cx="458" cy="424" r="10" fill="#FFF"/>
-    <circle cx="344" cy="450" r="5" fill="#7FD6FF"/>
-    <circle cx="440" cy="450" r="5" fill="#7FD6FF"/>
-  </g>
-
-  <!-- pipi: lampu cas -->
-  <g>
-    <circle cx="300" cy="515" r="26" fill="#FF4D4D"/>
-    <circle cx="500" cy="515" r="26" fill="#FF4D4D"/>
-    <path d="M304 498 L292 518 L301 518 L296 532 L310 510 L301 510 Z" fill="#FFE45C"/>
-    <path d="M504 498 L492 518 L501 518 L496 532 L510 510 L501 510 Z" fill="#FFE45C"/>
-  </g>
-
-  <!-- mulut -->
-  <path d="M370 510 Q385 528 400 512 Q415 528 430 510" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-  <path d="M378 522 Q400 570 422 522 Q400 532 378 522 Z" fill="#FF7A8A"/>
-
-  <!-- home indicator -->
-  <rect x="350" y="610" width="100" height="8" rx="4" fill="#5A5F78"/>
-
-  <!-- tangan -->
-  <g stroke="#1E1E1E" stroke-width="8" stroke-linecap="round" fill="#FFC400">
-    <path d="M232 500 Q170 470 160 400" fill="none" stroke-width="22"/>
-    <path d="M232 500 Q170 470 160 400" fill="none" stroke="#FFC400" stroke-width="8"/>
-    <circle cx="158" cy="392" r="24"/>
-    <path d="M568 470 Q640 450 650 380" fill="none" stroke-width="22"/>
-    <path d="M568 470 Q640 450 650 380" fill="none" stroke="#FFC400" stroke-width="8"/>
-    <circle cx="652" cy="372" r="24"/>
-  </g>
-
-  <!-- percikan elektrik -->
-  <g fill="#FFD21F" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round">
-    <path d="M120 300 L140 270 L135 290 L160 280 L135 320 L140 300 Z"/>
-    <path d="M690 230 L720 200 L710 225 L740 220 L700 265 L710 240 Z"/>
-    <path d="M100 560 L118 540 L114 556 L134 552 L108 585 L114 566 Z"/>
-  </g>
-
-  <text x="400" y="840" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="54" fill="#1E1E1E">ZAPPY</text>
-  <text x="400" y="875" text-anchor="middle" font-family="Arial" font-size="20" fill="#666">lakaran maskot v1 · smartphone elektrik</text>
+  <text x="400" y="725" text-anchor="middle" font-family="Poppins, Arial Black, Arial" font-weight="900" font-size="50" fill="#FFFFFF">ZAPPY</text>
 </svg>
