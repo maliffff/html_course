@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#D9D9D9"/><stop offset="1" stop-color="#9A9A9A"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#1C1C1C"/><stop offset="1" stop-color="#050505"/></radialGradient>
+<linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E10600"/><stop offset="1" stop-color="#7A0000"/></linearGradient>
+<path id="circTop" d="M150,400 A250,250 0 0 1 650,400"/>
+<path id="circBot" d="M110,400 A290,290 0 0 0 690,400"/>
+</defs>
+<rect width="1200" height="1200" fill="#FFFFFF"/>
+<g transform="translate(540,400)"><g>
+<path d="M22,0 H98 L120,22 V178 L98,200 H22 L0,178 V22 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="9" stroke-linejoin="miter"/>
+<rect x="44" y="15" width="32" height="6" rx="3" fill="#0A0A0A"/>
+<circle cx="60" cy="182" r="5" fill="#0A0A0A"/>
+<polyline points="12,104 38,104 48,84 60,132 72,64 82,104 108,104" fill="none" stroke="#E10600" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/>
+</g></g>
+<g transform="translate(401,670) scale(1.4)"><g fill="none" stroke-linejoin="miter" stroke-linecap="square" stroke-width="13">
+<path d="M0,100 V34 L32,0 H48 L80,34 V100" stroke="#0A0A0A"/><path d="M182,0 H122 L102,20 V80 L122,100 H162 L182,80 V52 H146" stroke="#0A0A0A"/><path d="M284,0 H224 L204,20 V30 L224,50 H264 L284,70 V80 L264,100 H204" stroke="#0A0A0A"/>
+<path d="M0,62 H80" stroke="#E10600" stroke-linecap="butt"/></g></g>
+<rect x="380" y="860" width="440" height="2" fill="#E10600"/>
+<text x="600" y="920" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="34" letter-spacing="12" fill="#0A0A0A">ALONG GADGET SOLUTION</text>
+<text x="600" y="975" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="20" letter-spacing="10" fill="#E10600">PHONE REPAIR SPECIALIST</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400"><defs>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#D9D9D9"/><stop offset="1" stop-color="#9A9A9A"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#1C1C1C"/><stop offset="1" stop-color="#050505"/></radialGradient>
+<linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E10600"/><stop offset="1" stop-color="#7A0000"/></linearGradient>
+<path id="circTop" d="M150,400 A250,250 0 0 1 650,400"/>
+<path id="circBot" d="M110,400 A290,290 0 0 0 690,400"/>
+</defs>
+<rect width="1600" height="400" fill="url(#bg)"/>
+<g transform="translate(90,100)"><g>
+<path d="M22,0 H98 L120,22 V178 L98,200 H22 L0,178 V22 Z" fill="#0B0B0B" stroke="url(#silver)" stroke-width="9" stroke-linejoin="miter"/>
+<rect x="44" y="15" width="32" height="6" rx="3" fill="url(#silver)"/>
+<circle cx="60" cy="182" r="5" fill="url(#silver)"/>
+<polyline points="12,104 38,104 48,84 60,132 72,64 82,104 108,104" fill="none" stroke="#E10600" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/>
+</g></g>
+<g transform="translate(270,130) scale(1.4)"><g fill="none" stroke-linejoin="miter" stroke-linecap="square" stroke-width="13">
+<path d="M0,100 V34 L32,0 H48 L80,34 V100" stroke="url(#silver)"/><path d="M182,0 H122 L102,20 V80 L122,100 H162 L182,80 V52 H146" stroke="url(#silver)"/><path d="M284,0 H224 L204,20 V30 L224,50 H264 L284,70 V80 L264,100 H204" stroke="url(#silver)"/>
+<path d="M0,62 H80" stroke="#E10600" stroke-linecap="butt"/></g></g>
+<rect x="710" y="110" width="4" height="180" fill="#E10600"/>
+<text x="752" y="190" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="58" letter-spacing="5" fill="#F4F4F4">ALONG GADGET</text>
+<text x="754" y="240" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="30" letter-spacing="16" fill="#CFCFCF">SOLUTION</text>
+<text x="754" y="285" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="500" font-size="22" letter-spacing="8" fill="#E10600">PHONE REPAIR SPECIALIST</text>
+</svg>
