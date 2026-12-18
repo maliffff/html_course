@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600"><defs>
+ <linearGradient id="red" x1="0" x2="1"><stop offset="0" stop-color="#E10600"/><stop offset="1" stop-color="#FF2A1A"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#D9D9D9"/><stop offset="1" stop-color="#9A9A9A"/></linearGradient>
+ <radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#1C1C1C"/><stop offset="1" stop-color="#050505"/></radialGradient>
+</defs>
+<rect width="1200" height="600" fill="#FFFFFF"/>
+<g transform="translate(400,150) scale(1.4)">
+ <g fill="none" stroke-linejoin="miter" stroke-linecap="square" stroke-width="13">
+  <path d="M0,100 V34 L32,0 H48 L80,34 V100" stroke="#0A0A0A"/>
+  <path d="M182,0 H122 L102,20 V80 L122,100 H162 L182,80 V52 H146" stroke="#0A0A0A"/>
+  <path d="M284,0 H224 L204,20 V30 L224,50 H264 L284,70 V80 L264,100 H204" stroke="#0A0A0A"/>
+  <path d="M0,62 H80" stroke="#E10600" stroke-linecap="butt"/>
+ </g></g>
+<rect x="400" y="340" width="400" height="2" fill="#E10600"/>
+<text x="600" y="395" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="11" fill="#0A0A0A">ALONG GADGET</text>
+<text x="600" y="438" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="500" font-size="17" letter-spacing="14" fill="#E10600">SOLUTION</text>
+</svg>
